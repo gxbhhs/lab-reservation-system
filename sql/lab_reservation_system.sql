@@ -11,7 +11,7 @@
  Target Server Version : 80043 (8.0.43)
  File Encoding         : 65001
 
- Date: 31/12/2026 17:34:50
+ Date: 31/12/2026 18:47:22
 */
 
 SET NAMES utf8mb4;
@@ -24,6 +24,7 @@ DROP TABLE IF EXISTS `admin`;
 CREATE TABLE `admin`  (
   `admin_id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '123456',
   `admin_name` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `phone` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
   `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
@@ -34,9 +35,9 @@ CREATE TABLE `admin`  (
 -- ----------------------------
 -- Records of admin
 -- ----------------------------
-INSERT INTO `admin` VALUES (1, 'admin1', '张管理员', '13800138001', 'admin1@example.com');
-INSERT INTO `admin` VALUES (2, 'admin2', '李管理员', '13800138002', 'admin2@example.com');
-INSERT INTO `admin` VALUES (3, 'admin3', 'wa管理员', '13800138001', 'admin1@example.com');
+INSERT INTO `admin` VALUES (1, 'admin1', '123456', '张管理员', '13800138001', 'admin1@example.com');
+INSERT INTO `admin` VALUES (2, 'admin2', '123456', '李管理员', '13800138002', 'admin2@example.com');
+INSERT INTO `admin` VALUES (3, 'admin3', '123456', 'wa管理员', '13800138001', 'admin1@example.com');
 
 -- ----------------------------
 -- Table structure for department
@@ -137,7 +138,7 @@ CREATE TABLE `reservation_record`  (
   CONSTRAINT `reservation_record_ibfk_2` FOREIGN KEY (`lab_id`) REFERENCES `laboratory` (`lab_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `reservation_record_ibfk_3` FOREIGN KEY (`slot_id`) REFERENCES `time_slot` (`slot_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `reservation_record_ibfk_4` FOREIGN KEY (`admin_id`) REFERENCES `admin` (`admin_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '预约记录表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '预约记录表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of reservation_record
@@ -149,6 +150,7 @@ INSERT INTO `reservation_record` VALUES (4, 'CS20240101', 2, 1, '2026-01-12', '�
 INSERT INTO `reservation_record` VALUES (6, 'CS20240102', 3, 3, '2026-01-15', '操作系统实验', '2026-01-09 14:13:14', '待审核', NULL, NULL, NULL);
 INSERT INTO `reservation_record` VALUES (7, 'CS20240101', 1, 1, '2026-01-20', '多人预约测试1', '2026-01-09 14:13:44', '待审核', NULL, NULL, NULL);
 INSERT INTO `reservation_record` VALUES (8, 'CS20240102', 1, 1, '2026-01-20', '多人预约测试2', '2026-01-09 14:13:44', '待审核', NULL, NULL, NULL);
+INSERT INTO `reservation_record` VALUES (9, 'CH20240201', 2, 2, '2026-12-31', '电路模拟', '2026-12-31 18:35:21', '待审核', NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for student
