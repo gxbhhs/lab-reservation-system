@@ -10,9 +10,9 @@ import java.util.List;
 // 时间段DAO类
 public class timeDao {
 
-    // 查询所有时间段 - 使用 time 视图
+    // 查询所有时间段 - 直接查询 time_slot 表
     public List<time> getAll() throws SQLException {
-        String sql = "SELECT * FROM time ORDER BY slot_id";  // 修改：使用 time 视图
+        String sql = "SELECT slot_id, weekday, start_time, end_time, slot_name FROM time_slot ORDER BY slot_id";
         Connection con = null;
         Statement stmt = null;
         ResultSet rs = null;
@@ -26,7 +26,6 @@ public class timeDao {
             while (rs.next()) {
                 time timeSlot = new time();
                 timeSlot.setSlotId(rs.getInt("slot_id"));
-                timeSlot.setWeekDay(rs.getInt("week_day"));  // 使用 week_day 数字字段
                 timeSlot.setStartTime(rs.getTime("start_time"));
                 timeSlot.setEndTime(rs.getTime("end_time"));
                 timeSlot.setSlotName(rs.getString("slot_name"));
